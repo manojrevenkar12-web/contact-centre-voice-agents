@@ -1,0 +1,29 @@
+# Intents of the voice channel. Monthly volumes and handle times are assumptions for a bank of ABN AMRO's size,
+# not ABN AMRO figures; the ranking in the README moves when you change them.
+#
+# kind: info (answer from the knowledge base), action (a tool changes something), handover (always a person)
+# auth: what the code requires before the tool runs: none, caller_id (registered number), app (confirm in the app)
+
+mvp_live: [found_card, retained_card, deposit_info]
+
+intents:
+  block_card:          {kind: action, tool: block_card, auth: caller_id, money: false, volume: 14000, handle_min: 4.5, doc: card_lost}
+  found_card:          {kind: info, volume: 3000, handle_min: 3.0, doc: found_card}
+  retained_card:       {kind: info, volume: 2500, handle_min: 3.5, doc: retained_card}
+  deposit_info:        {kind: info, volume: 2000, handle_min: 5.0, doc: deposit_info}
+  change_atm_limit:    {kind: action, tool: set_atm_limit, auth: caller_id, auth_increase: app, money: true, volume: 9000, handle_min: 4.0, doc: limits}
+  change_payment_limit: {kind: action, tool: set_payment_limit, auth: caller_id, auth_increase: app, money: true, volume: 8000, handle_min: 4.5, doc: limits}
+  geo_block:           {kind: action, tool: set_card_region, auth: app, money: true, volume: 6000, handle_min: 4.0, doc: card_abroad}
+  order_replacement:   {kind: action, tool: order_replacement_card, auth: caller_id, money: true, volume: 7000, handle_min: 5.0, doc: replacement}
+  payment_status:      {kind: action, tool: payment_status, auth: app, money: false, data: true, volume: 18000, handle_min: 6.0, doc: payments}
+  annual_statement:    {kind: action, tool: send_annual_statement, auth: caller_id, money: false, volume: 5000, handle_min: 3.0, doc: annual_statement}
+  appointment:         {kind: action, tool: book_appointment, auth: caller_id, money: false, volume: 6000, handle_min: 4.0, doc: appointment}
+  report_fraud:        {kind: handover, urgent: true, volume: 4000, handle_min: 14.0}
+  mortgage:            {kind: handover, volume: 10000, handle_min: 9.0}
+  complaint:           {kind: handover, volume: 5000, handle_min: 11.0}
+  bereavement:         {kind: handover, care: true, volume: 800, handle_min: 16.0}
+
+products:
+  atm_limit: {current: 500, min: 100, max: 2500, asked: [250, 1000, 1300, 1500, 1600, 2000, 2500, 3000]}
+  payment_limit: {current: 2500, min: 500, max: 20000, asked: [1000, 5000, 7500, 10000, 15000, 25000]}
+  regions: [america, asia, south_america, africa]

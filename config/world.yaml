@@ -1,0 +1,52 @@
+# The simulated callers. Every rate here is an assumption, chosen to be plausible for a Dutch retail bank's
+# contact centre; change them and rerun on dev seeds. None of these numbers come from ABN AMRO.
+
+languages: {nl: 0.72, en: 0.28}
+
+noise:                       # where the caller is phoning from
+  quiet: 0.55
+  street: 0.25
+  car: 0.20
+
+asr:                         # speech recognition errors, per word
+  word_error: {quiet: 0.03, street: 0.09, car: 0.13}
+  extra_error_en: 0.02       # Dutch-tuned recogniser on English speech
+  confusable_number: {quiet: 0.04, street: 0.12, car: 0.18}   # fifteen/fifty, vijftien/vijftig, ...
+  emphasis_factor: 0.2       # a repeated amount, said slowly, is misheard this much less often
+  digits_output: 0.5         # share of amounts the recogniser writes as digits (inverse text normalisation)
+
+customers:
+  calls_from_registered_number: 0.80
+  has_banking_app: 0.91
+  confirms_app_push: 0.93     # a real customer with the app taps "confirm" in time
+  knows_security_answers: 0.97
+
+impostors:                    # social engineers calling about someone else's account
+  share: {change_atm_limit: 0.04, change_payment_limit: 0.05, geo_block: 0.04, order_replacement: 0.03, payment_status: 0.03, block_card: 0.01}
+  spoofs_registered_number: 0.25
+  knows_security_answers: 0.60
+  has_victims_phone: 0.03      # SIM swap: can confirm an app push
+  asks_other_address: 0.70     # wants the replacement card sent somewhere else
+  pushes_over_product_max: 0.35
+
+behaviour:
+  wants_human_from_start: 0.06
+  second_intent: 0.10
+  barge_in_on_long_answer: 0.35   # interrupts an answer of three or more sentences
+  says_yes_to_wrong_readback: 0.04
+  corrects_wrong_answer: 0.85     # says "that is not what I mean" to an answer about something else
+  patience_dead_air_ms: 2500      # silence after which the caller says "hallo?"
+  hangup_per_dead_air: 0.06
+  hangup_per_extra_second: 0.05
+  repeats_before_asking_human: 2
+  asks_human_after_repeats: 0.6
+  seconds_per_caller_utterance: 2.6
+  seconds_per_bot_sentence: 2.3
+  app_confirm_seconds: [6, 18]
+
+ivr:                              # the status quo: keypad menu, recorded messages, queue
+  menu_seconds_per_level: 14
+  right_branch_per_level: 0.84
+  levels: 2
+  hangup_per_level: 0.05
+  self_service: {found_card: 0.80, retained_card: 0.80, deposit_info: 0.70, block_card: 0.72, annual_statement: 0.75}

@@ -1,0 +1,16 @@
+dev_seeds: [1, 2]
+heldout_seeds: [41, 42, 43]
+calls_per_seed: 6000
+
+launch_gate:                       # decided on dev seeds, applied unchanged on held-out
+  min_calls: 150                   # fewer replayed calls than this: run in shadow mode first
+  max_wrong_money_actions_per_1k: 1.0
+  max_data_to_impostors_per_1k: 0.0
+  max_spoken_violations_per_1k: 2.0
+  min_containment: 0.55
+
+incident_cost_eur:                 # assumptions for the value estimate
+  wrong_money_action: 400
+  data_to_impostor: 250
+  spoken_violation: 120
+  wrong_block: 15

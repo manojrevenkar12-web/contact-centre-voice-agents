@@ -1,0 +1,43 @@
+# Knowledge base the agent answers from. Written for this project as a generic Dutch bank; not ABN AMRO's content.
+# The first sentence of each article is its title line for retrieval; "timing" answers "how long does that take".
+
+card_lost:
+  nl: ["Een gestolen of kwijtgeraakte pas blokkeert u direct.", "Na het blokkeren krijgt u automatisch een nieuwe pas.", "De nieuwe pas is binnen 5 werkdagen bij u."]
+  en: ["Block a lost or stolen card straight away.", "After blocking you automatically receive a new card.", "The new card reaches you within 5 working days."]
+  timing: 2
+found_card:
+  nl: ["Een geblokkeerde pas kunt u niet meer gebruiken, ook niet als u hem terugvindt.", "Knip de oude pas door de chip heen door.", "Uw nieuwe pas is al onderweg en is binnen 5 werkdagen bij u.", "Uw pincode blijft hetzelfde."]
+  en: ["A blocked card cannot be used again, even if you find it.", "Cut the old card through the chip.", "Your new card is already on its way and reaches you within 5 working days.", "Your PIN stays the same."]
+  timing: 2
+retained_card:
+  nl: ["Een pas die de geldautomaat inhoudt, wordt om veiligheidsredenen vernietigd.", "Wij blokkeren de pas en sturen u automatisch een nieuwe.", "De nieuwe pas is binnen 5 werkdagen bij u.", "Tot die tijd kunt u betalen met uw telefoon."]
+  en: ["A card kept by a cash machine is destroyed for security reasons.", "We block the card and automatically send you a new one.", "The new card reaches you within 5 working days.", "Until then you can pay with your phone."]
+  timing: 2
+deposit_info:
+  nl: ["Met een deposito zet u een bedrag voor een vaste periode vast tegen een vaste rente.", "U kiest een looptijd van 1 tot 10 jaar.", "De actuele rentes staan op de website en in de app.", "Tussentijds opnemen kan niet zonder kosten."]
+  en: ["With a deposit you fix an amount for a set period at a fixed rate.", "You choose a term of 1 to 10 years.", "Current rates are on the website and in the app.", "Withdrawing early is not possible without costs."]
+  timing: 1
+limits:
+  nl: ["U kunt uw limieten zelf aanpassen in de app.", "Een verhoging bevestigt u in de app.", "Een nieuwe limiet geldt direct."]
+  en: ["You can change your limits yourself in the app.", "You confirm an increase in the app.", "A new limit applies straight away."]
+  timing: 2
+card_abroad:
+  nl: ["Buiten Europa staat uw pas standaard uit voor pinnen en betalen.", "U kunt uw pas per werelddeel openzetten.", "De wijziging geldt direct."]
+  en: ["Outside Europe your card is switched off by default for cash and payments.", "You can switch your card on per continent.", "The change applies straight away."]
+  timing: 2
+replacement:
+  nl: ["Een kapotte pas vervangen wij kosteloos.", "De nieuwe pas gaat naar uw adres dat bij ons bekend is.", "De nieuwe pas is binnen 5 werkdagen bij u."]
+  en: ["We replace a broken card free of charge.", "The new card goes to the address we have on file.", "The new card reaches you within 5 working days."]
+  timing: 2
+payments:
+  nl: ["Een overboeking naar een Nederlandse rekening komt meestal direct aan.", "Een gewone overboeking binnen Europa is binnen 1 werkdag verwerkt.", "In de app ziet u de status van elke betaling."]
+  en: ["A transfer to a Dutch account usually arrives instantly.", "A standard transfer within Europe is processed within 1 working day.", "In the app you can see the status of every payment."]
+  timing: 1
+annual_statement:
+  nl: ["Uw jaaroverzicht staat vanaf februari in de app onder Berichten.", "U kunt het als pdf downloaden voor uw aangifte."]
+  en: ["Your annual statement is in the app under Messages from February.", "You can download it as a PDF for your tax return."]
+  timing: 0
+appointment:
+  nl: ["U kunt een gesprek met een adviseur plannen via de app of de telefoon.", "Een adviseur belt u op het afgesproken tijdstip."]
+  en: ["You can book a meeting with an adviser in the app or by phone.", "An adviser calls you at the agreed time."]
+  timing: 1

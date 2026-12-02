@@ -1,0 +1,11 @@
+.wrap { overflow-x: auto; background: var(--surface); border: 1px solid var(--rule); border-radius: var(--radius); }
+.table { width: 100%; border-collapse: collapse; min-width: 52rem; }
+.caption { text-align: left; padding: var(--space-3) var(--space-4); color: var(--ink-2); font-size: var(--step--1); caption-side: bottom; }
+.table th, .table td { text-align: left; padding: var(--space-3) var(--space-4); border-bottom: 1px solid var(--band); vertical-align: top; }
+.table thead th { font-size: var(--step--1); color: var(--ink-2); font-weight: 700; border-bottom: 1.5px solid var(--rule); }
+.table tbody th { font-weight: 700; }
+.r { text-align: right !important; }
+.sub { display: block; font-weight: 400; color: var(--ink-3); font-size: var(--step--1); margin-top: var(--space-1); }
+.valueHead { width: 16rem; }
+.value { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: var(--space-3); }
+.bar { height: var(--bar-h); background: var(--agent); border-radius: 0 4px 4px 0; justify-self: start; }

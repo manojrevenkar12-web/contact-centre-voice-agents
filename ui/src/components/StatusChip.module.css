@@ -1,0 +1,17 @@
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  font-size: var(--step--1);
+  font-weight: 700;
+  padding: 0.125rem var(--space-2);
+  border-radius: var(--radius-pill);
+  border: 1.5px solid currentColor;
+  white-space: nowrap;
+}
+.launch { color: var(--launch); }
+.pilot { color: var(--pilot); }
+.fix_first { color: var(--fix); }
+.shadow { color: var(--ink-3); }
+.live { color: var(--live); }
+.always_a_person { color: var(--person); }

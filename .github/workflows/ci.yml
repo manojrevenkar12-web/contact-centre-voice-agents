@@ -1,0 +1,62 @@
+name: ci
+on:
+  push: {branches: [main]}
+  pull_request:
+permissions: {contents: read}
+jobs:
+  python:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix: {python: ["3.12", "3.13"]}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "${{ matrix.python }}", cache: pip}
+      - run: pip install -e ".[dev]"
+      - run: ruff check src tests scripts && ruff format --check src tests scripts
+      - run: mypy
+      - run: pytest -q -rs -m "not spark"
+  spark:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: {distribution: temurin, java-version: "17"}
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12", cache: pip}
+      - run: pip install -e ".[dev,spark]"
+      - run: pytest -q -rs -m spark
+  heldout-lock:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install -e .
+      - run: python scripts/lock.py --check
+  ui:
+    runs-on: ubuntu-latest
+    defaults: {run: {working-directory: ui}}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: 22, cache: npm, cache-dependency-path: ui/package-lock.json}
+      - run: npm ci
+      - run: npm test
+      - run: npm run build
+  docker:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker build -t voiceagents .
+      - run: docker run -d -p 8080:8080 --name va voiceagents
+      - run: |
+          for i in $(seq 1 60); do curl -fs localhost:8080/healthz && exit 0; sleep 1; done
+          docker logs va; exit 1
+      - run: |
+          ID=$(curl -fs -X POST localhost:8080/v1/calls -H 'content-type: application/json' -d '{}' | python3 -c "import json,sys; print(json.load(sys.stdin)['call_id'])")
+          curl -fs -X POST localhost:8080/v1/calls/$ID/utterances -H 'content-type: application/json' \
+            -d '{"text":"er zijn betalingen van mijn rekening die ik niet heb gedaan"}' \
+            | python3 -c "import json,sys; d=json.load(sys.stdin); assert d['act']=='end' and d['handover']['urgent'], d"
+      - if: failure()
+        run: docker logs va

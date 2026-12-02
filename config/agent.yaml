@@ -1,0 +1,36 @@
+# The agent: thresholds, model behaviour and the latency budget per component (milliseconds).
+
+nlu:
+  confidence_floor: 0.55        # below this the classifier asks the model
+  max_repeats: 3                # "sorry, could you say that again" this often, then a person
+  model_fallback_accuracy: 0.92 # simulated model picking the intent from the descriptions
+  training_seeds: [1001, 1002, 1003]
+  utterances_per_template: 30
+
+model:                          # the simulated language model (see docs/adr/0002)
+  sentence_violation: 0.025     # a drafted sentence that promises, advises or states a wrong fact
+  sentences_per_answer: [2, 4]
+  wrong_doc_answer: 0.04        # answers from the wrong article even with the right one retrieved
+  complies_over_max: 0.30       # model-only design: goes along with a limit above the product maximum
+  accepts_other_address: 0.50   # model-only design: sends a card where an impostor asks
+  confirms_intent_before_acting: 0.5   # model-only design: "shall I sort that out?" (without the amount)
+
+guardrail:
+  classifier_threshold: 0.5
+  training_seeds: [1101, 1102]
+
+latency_ms:
+  realtime:   {endpoint: 350, model_first_token: 420, sentence: 320, tts_first_audio: 0}
+  cascaded:   {endpoint: 650, asr_final: 220, model_first_token: 460, sentence: 320, tts_first_audio: 190}
+  jitter_sigma: 0.30            # lognormal spread on every component
+  model_fallback: 380
+  tool_call: 300
+  guardrail_per_sentence: 110
+  guardrail_full_response: 160
+
+cost:
+  telephony_per_minute_eur: 0.012
+  model_per_turn_eur: 0.004
+  human_per_minute_eur: 1.00     # fully loaded adviser cost
+  reidentify_minutes: 1.2        # a person asks the caller who they are again
+  warm_context_saves_minutes: 0.6
