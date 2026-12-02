@@ -35,3 +35,10 @@ def test_ivr_routes_everything_else_to_the_queue() -> None:
         r = run_ivr(spec)
         if spec.wants[0].intent == "mortgage" and not r.abandoned:
             assert r.handed_over and r.reidentified
+
+
+def test_root_can_be_set_for_an_installed_package(monkeypatch, tmp_path) -> None:  # type: ignore[no-untyped-def]
+    from voiceagents.core import settings
+
+    monkeypatch.setenv("VOICEAGENTS_ROOT", str(tmp_path))
+    assert settings._root() == tmp_path

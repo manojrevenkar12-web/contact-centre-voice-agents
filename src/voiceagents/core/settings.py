@@ -3,13 +3,25 @@
 from __future__ import annotations
 
 import hashlib
+import os
 from functools import cache
 from pathlib import Path
 from typing import Any
 
 import yaml
 
-ROOT = Path(__file__).resolve().parents[3]
+
+def _root() -> Path:
+    """The repository (or image) folder that holds config/ and results/: VOICEAGENTS_ROOT, the source checkout, or the
+    working directory when the package is installed into site-packages (as in the Docker image)."""
+    env = os.environ.get("VOICEAGENTS_ROOT")
+    if env:
+        return Path(env)
+    checkout = Path(__file__).resolve().parents[3]
+    return checkout if (checkout / "config").is_dir() else Path.cwd()
+
+
+ROOT = _root()
 CONFIG = ROOT / "config"
 
 
